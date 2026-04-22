@@ -1,0 +1,52 @@
+﻿@model List<dynamic>
+
+<style>
+    body {
+        background-color: #121212;
+        color: white;
+        font-family: Arial;
+    }
+
+    table {
+        width: 80%;
+        margin: 50px auto;
+        border-collapse: collapse;
+        background: #1e1e1e;
+    }
+
+    th, td {
+        padding: 12px;
+        border-bottom: 1px solid #333;
+        text-align: center;
+    }
+
+    th {
+        background: #0d6efd;
+    }
+</style>
+
+<h2 style="text-align:center; margin-top:30px;">🏆 Leaderboard</h2>
+
+<table class="table table-dark table-hover text-center mt-4">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Resume</th>
+            <th>Score</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            int rank = 1;
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@rank</td>
+                    <td>@item.File</td>
+                    <td>@item.Score</td>
+                </tr>
+                rank++;
+            }
+        }
+    </tbody>
+</table>

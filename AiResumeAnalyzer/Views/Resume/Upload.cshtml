@@ -1,0 +1,86 @@
+﻿@{
+    ViewData["Title"] = "Upload Resume";
+}
+
+<style>
+    body {
+        background-color: #121212;
+        color: white;
+        font-family: Arial;
+    }
+
+    .container {
+        margin-top: 100px;
+        text-align: center;
+    }
+
+    .upload-box {
+        border: 2px dashed #444;
+        padding: 40px;
+        border-radius: 10px;
+        background-color: #1e1e1e;
+    }
+
+    input[type="file"] {
+        margin: 20px 0;
+        color: white;
+    }
+
+    button {
+        background-color: #0d6efd;
+        border: none;
+        padding: 10px 20px;
+        color: white;
+        border-radius: 5px;
+    }
+</style>
+
+<div class="container mt-5">
+
+    <div class="card-dark text-center">
+
+        <h2 style="margin-bottom:20px;">AI Resume Analyzer</h2>
+        <p style="color:#94a3b8;">Upload your resume and get instant AI insights</p>
+
+        <form method="post" enctype="multipart/form-data">
+            <input type="file" name="resumeFile" accept=".pdf" required class="form-control mt-3" />
+            <br />
+            <button type="submit" class="btn-custom">Upload & Analyze</button>
+        </form>
+
+        @if (ViewBag.Message != null)
+        {
+            <p style="margin-top:20px; color:#22c55e;">@ViewBag.Message</p>
+        }
+
+        @if (ViewBag.ExtractedText != null)
+        {
+            <div style="margin-top:20px; text-align:left; background:#0f172a; padding:15px; border-radius:10px;">
+                <h5>Preview</h5>
+                <p style="color:#cbd5f5;">@ViewBag.ExtractedText</p>
+            </div>
+        }
+
+        @if (ViewBag.Score != null)
+        {
+            <h3 style="margin-top:20px; color:#22c55e;">
+                Score: @ViewBag.Score
+            </h3>
+        }
+
+        @if (ViewBag.Breakdown != null)
+        {
+            <div style="margin-top:20px;">
+                <h5>Breakdown</h5>
+                <ul style="list-style:none; padding:0;">
+                    @foreach (var item in ViewBag.Breakdown)
+                    {
+                        <li>@item.Key : @item.Value</li>
+                    }
+                </ul>
+            </div>
+        }
+
+    </div>
+
+</div>
